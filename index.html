@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המנג'ר עבר כתובת</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:#07120D;color:#E8F1EA;font-family:system-ui,sans-serif}.s{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}a{color:#F5D26A;font-weight:800}</style>
+</head>
+<body>
+<div class="s"><p>המנג׳ר עבר לכתובת חדשה</p><a id="go" href="https://hamenager.web.app/">https://hamenager.web.app</a></div>
+<script>
+/* הכתובת הישנה: מעבירים לחדשה, עם כרטיס כניסה אם הגיע אחרי # */
+try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf("/manager/")>0)r.unregister();});});}catch(e){}
+try{localStorage.removeItem("mgr-app");}catch(e){}
+var to="https://hamenager.web.app/"+location.hash;document.getElementById("go").href=to;location.replace(to);
+</script>
+</body>
+</html>
